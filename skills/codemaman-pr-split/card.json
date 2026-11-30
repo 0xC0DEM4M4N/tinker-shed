@@ -1,0 +1,16 @@
+{
+  "title": "Split a PR",
+  "category": "Review",
+  "order": 6,
+  "summary": "Breaks a big branch into a stack of small PRs and proves the stack matches the original.",
+  "ask": "This PR is too big, split it into a stack",
+  "slash": "/codemaman-pr-split",
+  "needs": "gh CLI signed in. Works with Graphite, git-town or spr if you use them.",
+  "safety": "Never touches the original branch. Ends with an empty diff against it as proof.",
+  "icon": "scissors",
+  "stamp": "Small PRs, happy reviewers",
+  "uses": [
+    "GitHub",
+    "Jira"
+  ]
+}

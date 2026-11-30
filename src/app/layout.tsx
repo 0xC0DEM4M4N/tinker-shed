@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { GeistMono } from "geist/font/mono";
-import { GeistSans } from "geist/font/sans";
+import localFont from "next/font/local";
 import { BmcWidget } from "@/components/bmc-widget";
 import { JsonLd } from "@/components/json-ld";
 import { SiteFooter } from "@/components/site-footer";
@@ -10,11 +9,24 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { isProductionSite, siteConfig } from "@/lib/site";
 import "./globals.css";
 
+const bricolage = localFont({
+  src: "../fonts/bricolage.woff2",
+  variable: "--font-bricolage",
+  weight: "200 800",
+  display: "swap",
+});
+const jetbrains = localFont({
+  src: "../fonts/jetbrains-mono.woff2",
+  variable: "--font-jetbrains",
+  weight: "100 800",
+  display: "swap",
+});
+
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name}: free, open source developer tools`,
+    default: `${siteConfig.name}: free tools by Hannah Redmond`,
     template: `%s · ${siteConfig.name}`,
   },
   description: siteConfig.description,
@@ -26,14 +38,14 @@ export const metadata: Metadata = {
     type: "website",
     url: "/",
     siteName: siteConfig.name,
-    title: `${siteConfig.name}: free, open source developer tools`,
+    title: `${siteConfig.name}: free tools by Hannah Redmond`,
     description: siteConfig.description,
     locale: "en_GB",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Tools for Techies: small, sharp tools for people who build things" }],
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Tools for Techies: free tools by Hannah Redmond" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name}: free, open source developer tools`,
+    title: `${siteConfig.name}: free tools by Hannah Redmond`,
     description: siteConfig.description,
     images: ["/og.png"],
   },
@@ -43,8 +55,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f6f6f3" },
-    { media: "(prefers-color-scheme: dark)", color: "#0c0e13" },
+    { media: "(prefers-color-scheme: light)", color: "#f2f3f5" },
+    { media: "(prefers-color-scheme: dark)", color: "#15171c" },
   ],
 };
 
@@ -72,7 +84,7 @@ const siteJsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-GB" suppressHydrationWarning className={`${GeistSans.variable} ${GeistMono.variable} antialiased`}>
+    <html lang="en-GB" suppressHydrationWarning className={`${bricolage.variable} ${jetbrains.variable} antialiased`}>
       <body className="flex min-h-dvh flex-col font-sans">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           <SkipLink />

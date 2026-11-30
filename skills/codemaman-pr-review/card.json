@@ -1,0 +1,16 @@
+{
+  "title": "PR review",
+  "category": "Review",
+  "order": 4,
+  "summary": "Reviews a pull request against its ticket, verifies each finding in the code, and posts one labelled inline review.",
+  "ask": "Review PR 482",
+  "slash": "/codemaman-pr-review 482",
+  "needs": "gh CLI signed in. Jira connector optional, for acceptance criteria.",
+  "safety": "Posts nothing until you approve the draft. Comments are labelled blocking, suggestion, question, nit or praise.",
+  "icon": "search",
+  "stamp": "LGTM (after we check)",
+  "uses": [
+    "GitHub",
+    "Jira"
+  ]
+}

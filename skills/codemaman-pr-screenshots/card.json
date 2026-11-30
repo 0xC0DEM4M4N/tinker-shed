@@ -1,0 +1,16 @@
+{
+  "title": "Screenshots",
+  "category": "Build",
+  "order": 3,
+  "summary": "Finds the pages your diff touches, captures before and after shots, and adds them to the PR description.",
+  "ask": "Add before and after screenshots to my PR",
+  "slash": "/codemaman-pr-screenshots",
+  "needs": "gh CLI signed in, a browser tool (built-in browser, Claude in Chrome or Playwright) and an app you can run locally.",
+  "safety": "Checks every image for sensitive data and never pushes to the PR branch.",
+  "icon": "camera",
+  "stamp": "Pics or it didn't happen",
+  "uses": [
+    "GitHub",
+    "Browser"
+  ]
+}

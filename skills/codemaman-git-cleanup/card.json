@@ -1,0 +1,16 @@
+{
+  "title": "Branch cleanup",
+  "category": "Maintain",
+  "order": 7,
+  "summary": "Audits local and remote branches, worktrees and stashes, then removes only what you approve.",
+  "ask": "Clean up my old branches",
+  "slash": "/codemaman-git-cleanup",
+  "needs": "git. gh CLI signed in for PR status.",
+  "safety": "Read-only until you approve a list. Records each deleted tip SHA so you can restore it.",
+  "icon": "trash-2",
+  "stamp": "No blind rm -rf",
+  "uses": [
+    "Git",
+    "GitHub"
+  ]
+}

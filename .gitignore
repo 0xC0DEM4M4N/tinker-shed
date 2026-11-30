@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# generated from ./skills by scripts/build-skills.mjs
+/public/skills/
+/public/zips/
+/public/install.sh
+/src/generated/

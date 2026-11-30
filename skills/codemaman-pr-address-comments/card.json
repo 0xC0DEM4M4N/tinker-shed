@@ -1,0 +1,16 @@
+{
+  "title": "Review feedback",
+  "category": "Review",
+  "order": 5,
+  "summary": "Triages every open review thread on your PR, makes the fixes, replies per thread and re-requests review.",
+  "ask": "Address the comments on my PR",
+  "slash": "/codemaman-pr-address-comments",
+  "needs": "gh CLI signed in.",
+  "safety": "New commits only, never a force-push. You approve the replies before they post.",
+  "icon": "message-square",
+  "stamp": "Nit: fixed",
+  "uses": [
+    "GitHub",
+    "Jira"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "title": "Ticket to PR",
+  "category": "Build",
+  "order": 1,
+  "summary": "Takes a Jira ticket from first read to an open, linked PR, then updates the ticket.",
+  "ask": "Work on ABC-123",
+  "slash": "/codemaman-jira-to-pr ABC-123",
+  "needs": "gh CLI signed in. Jira through an Atlassian MCP connector or acli (otherwise you paste the ticket).",
+  "safety": "Asks before it assigns, comments on or transitions anything in Jira.",
+  "icon": "ticket",
+  "stamp": "Ticket in, PR out",
+  "uses": [
+    "GitHub",
+    "Jira"
+  ]
+}

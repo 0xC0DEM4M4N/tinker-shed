@@ -4,47 +4,54 @@
 
 :root {
   color-scheme: light;
-  --background: #f6f6f3;
-  --surface: #ffffff;
-  --foreground: #14161a;
-  --muted: #565c6a;
-  --border: #dedfd8;
-  --accent: #4338ca;
-  --accent-foreground: #ffffff;
-  --accent-soft: #eceefe;
-  --signal: #046c4e;
-  --signal-soft: #e3f5ee;
-  --grid: rgb(20 22 26 / 0.05);
+  --background: #f2f3f5;
+  --sheet: #ffffff;
+  --foreground: #17191f;
+  --muted: #565b67;
+  --border: #d8dae0;
+  --tile-pink: #fbe1eb;
+  --tile-blue: #e1e9fb;
+  --tile-yellow: #fbefcb;
+  --board: #f2c230;
+  --board-hole: rgb(23 25 31 / 0.28);
 }
 
 .dark {
   color-scheme: dark;
-  --background: #0c0e13;
-  --surface: #141720;
-  --foreground: #e8eaf0;
-  --muted: #9ba2b3;
-  --border: #272c39;
-  --accent: #a5b4fc;
-  --accent-foreground: #0c0e13;
-  --accent-soft: #1b1f3d;
-  --signal: #6ee7b7;
-  --signal-soft: #10291f;
-  --grid: rgb(232 234 240 / 0.045);
+  --background: #15171c;
+  --sheet: #272b34;
+  --foreground: #eceef2;
+  --muted: #a5aab6;
+  --border: #31353f;
+  --tile-pink: #3b2231;
+  --tile-blue: #1f2a45;
+  --tile-yellow: #383220;
+  --board: #3d3418;
+  --board-hole: rgb(0 0 0 / 0.55);
+}
+
+/* Tape colours stay the same in both themes, so their text contrast never changes. */
+:root {
+  --tape-pink: #d1306a;
+  --tape-blue: #2a5fd4;
+  --tape-yellow: #f2c230;
+  --tape-green: #3a9a63;
 }
 
 @theme inline {
   --color-background: var(--background);
-  --color-surface: var(--surface);
+  --color-sheet: var(--sheet);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-border: var(--border);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent-soft: var(--accent-soft);
-  --color-signal: var(--signal);
-  --color-signal-soft: var(--signal-soft);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-pink: var(--tape-pink);
+  --color-blue: var(--tape-blue);
+  --color-yellow: var(--tape-yellow);
+  --color-tile-pink: var(--tile-pink);
+  --color-tile-blue: var(--tile-blue);
+  --color-tile-yellow: var(--tile-yellow);
+  --font-sans: var(--font-bricolage);
+  --font-mono: var(--font-jetbrains);
 }
 
 html {
@@ -55,19 +62,97 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
+  font-optical-sizing: auto;
 }
 
 :focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--tape-blue);
   outline-offset: 3px;
-  border-radius: 6px;
+  border-radius: 4px;
+}
+.dark :focus-visible {
+  outline-color: var(--tape-yellow);
 }
 
-.bg-grid {
+/* Label-maker tape: the one loud thing on the page. */
+.tape {
+  display: inline-block;
+  padding: 0.06em 0.42em 0.1em;
+  font-weight: 760;
+  font-stretch: 78%;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  line-height: 1.05;
+  border-radius: 0.08em;
+  background-image: linear-gradient(180deg, rgb(255 255 255 / 0.16), transparent 45%, rgb(0 0 0 / 0.1));
+  box-shadow: 0 0.04em 0 rgb(0 0 0 / 0.18), 0 0.12em 0.3em rgb(0 0 0 / 0.08);
+}
+.tape-pink {
+  background-color: var(--tape-pink);
+  color: #fff;
+  text-shadow: 0 0.04em 0 rgb(0 0 0 / 0.25);
+}
+.tape-blue {
+  background-color: var(--tape-blue);
+  color: #fff;
+  text-shadow: 0 0.04em 0 rgb(0 0 0 / 0.25);
+}
+.tape-yellow {
+  background-color: var(--tape-yellow);
+  color: #17191f;
+  text-shadow: 0 0.04em 0 rgb(255 255 255 / 0.4);
+}
+
+/* Hero: a painted pegboard, full width. */
+.pegboard {
+  background-color: var(--board);
   background-image:
-    linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 32px 32px;
+    radial-gradient(circle at 50% 50%, var(--board-hole) 0 3.5px, transparent 4.5px),
+    radial-gradient(circle at 50% 50%, rgb(255 255 255 / 0.18) 0 5px, transparent 6px);
+  background-size: 34px 34px;
+  background-position: 0 0, 0 1px;
+}
+
+/* Each hanging item: a peg above it, tilted, with one swing on page load. */
+.hang {
+  rotate: var(--tilt, 0deg);
+  transform-origin: 50% -10px;
+  animation: swing 1.4s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+.peg {
+  position: absolute;
+  left: 50%;
+  top: -14px;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  border-radius: 999px;
+  background: var(--foreground);
+  box-shadow: 0 2px 0 rgb(0 0 0 / 0.25);
+}
+@keyframes swing {
+  0% {
+    rotate: calc(var(--tilt, 0deg) - 14deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    rotate: var(--tilt, 0deg);
+  }
+}
+
+@layer base {
+  code {
+    font-family: var(--font-jetbrains), ui-monospace, monospace;
+    font-size: 0.88em;
+    padding: 0.08em 0.3em;
+    border-radius: 4px;
+    background: var(--sheet);
+    border: 1px solid var(--border);
+    overflow-wrap: anywhere;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

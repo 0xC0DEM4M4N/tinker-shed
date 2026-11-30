@@ -1,34 +1,42 @@
 import Link from "next/link";
-import { toolGroups, siteConfig } from "@/lib/site";
-import { LogoMark } from "./logo";
+import { groups } from "@/lib/tools";
+import { Tape } from "./tape";
 import { ThemeToggle } from "./theme-toggle";
+
+const navLabel = { editor: "Editor", browser: "Browser", web: "Web & CLI" } as const;
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-4 sm:px-6">
-        <Link href="/" className="flex items-center gap-2.5 font-mono text-[15px] font-semibold tracking-tight">
-          <LogoMark />
-          <span>
-            tools<span className="text-accent">for</span>techies
-          </span>
-          <span className="sr-only">: {siteConfig.name} home</span>
+    <header className="border-b border-border">
+      <div className="mx-auto flex min-h-16 max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-5 py-3 sm:px-8">
+        <Link href="/" className="rounded-sm text-[15px]" aria-label="Tools for Techies home">
+          <Tape colour="yellow" tilt={-2}>
+            Tools for techies
+          </Tape>
         </Link>
-        <nav aria-label="Tool categories" className="ml-auto hidden md:block">
-          <ul className="flex items-center gap-1 text-sm">
-            {toolGroups.map((g) => (
+        <nav aria-label="Tool categories" className="order-last w-full sm:order-none sm:ml-auto sm:w-auto">
+          <ul className="flex flex-wrap gap-1 text-[15px]">
+            {groups.map((g) => (
               <li key={g.id}>
                 <a
                   href={`/#${g.id}`}
-                  className="rounded-md px-3 py-2 text-muted transition-colors hover:bg-surface hover:text-foreground"
+                  className="inline-flex min-h-10 items-center rounded-md px-3 text-muted hover:bg-sheet hover:text-foreground"
                 >
-                  {g.label}
+                  {navLabel[g.id]}
                 </a>
               </li>
             ))}
+            <li>
+              <Link
+                href="/#skills"
+                className="inline-flex min-h-10 items-center rounded-md px-3 text-muted hover:bg-sheet hover:text-foreground"
+              >
+                Skills
+              </Link>
+            </li>
           </ul>
         </nav>
-        <div className="ml-auto md:ml-0">
+        <div className="ml-auto sm:ml-0">
           <ThemeToggle />
         </div>
       </div>

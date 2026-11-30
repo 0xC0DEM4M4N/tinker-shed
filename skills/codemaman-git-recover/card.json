@@ -1,0 +1,16 @@
+{
+  "title": "Lost code finder",
+  "category": "Maintain",
+  "order": 9,
+  "summary": "Digs through reflog, dangling commits and stashes to find lost work, then restores it to a safe branch.",
+  "ask": "I reset the wrong thing and lost my commits",
+  "slash": "/codemaman-git-recover",
+  "needs": "git. The gh CLI is optional, for finding commits kept on GitHub.",
+  "safety": "Restores to a new branch first. Never prunes, cleans or force-pushes.",
+  "icon": "life-buoy",
+  "stamp": "Man overboard",
+  "uses": [
+    "Git",
+    "GitHub"
+  ]
+}

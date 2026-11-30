@@ -1,0 +1,16 @@
+{
+  "title": "PR description",
+  "category": "Build",
+  "order": 2,
+  "summary": "Writes or refreshes the PR body from the diff, commits and ticket, following your repo's template.",
+  "ask": "Write the PR description",
+  "slash": "/codemaman-pr-description",
+  "needs": "gh CLI signed in. Jira connector optional.",
+  "safety": "Keeps anything you wrote by hand and shows the draft before it edits the PR.",
+  "icon": "file-text",
+  "stamp": "TL;DR included",
+  "uses": [
+    "GitHub",
+    "Jira"
+  ]
+}

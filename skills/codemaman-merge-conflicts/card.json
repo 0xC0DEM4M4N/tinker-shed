@@ -1,0 +1,17 @@
+{
+  "title": "Merge conflicts",
+  "category": "Maintain",
+  "order": 8,
+  "summary": "Untangles merge, rebase and cherry-pick conflicts one file at a time, explains each choice, and proves nothing was lost.",
+  "ask": "Fix my merge conflicts with main",
+  "slash": "/codemaman-merge-conflicts",
+  "needs": "git. Jira access and the gh CLI are optional, for context on intent.",
+  "safety": "Records the starting SHA and how to abort. Never force-pushes, resets or takes a whole side blindly.",
+  "icon": "git-merge",
+  "stamp": "Nothing lost in the swell",
+  "uses": [
+    "Git",
+    "GitHub",
+    "Jira"
+  ]
+}

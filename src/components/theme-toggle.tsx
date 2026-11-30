@@ -18,12 +18,12 @@ export function ThemeToggle() {
   const current = mounted ? (theme ?? "system") : undefined;
 
   return (
-    <fieldset className="flex items-center rounded-full border border-border bg-surface p-0.5">
+    <fieldset className="flex items-center rounded-full border border-border bg-sheet p-0.5">
       <legend className="sr-only">Colour theme</legend>
       {options.map((opt) => (
         <label
           key={opt.value}
-          className="relative grid size-9 cursor-pointer place-items-center rounded-full text-muted transition-colors hover:text-foreground has-checked:bg-accent-soft has-checked:text-foreground has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent"
+          className="relative grid size-9 cursor-pointer place-items-center rounded-full text-muted transition-colors hover:text-foreground has-checked:bg-foreground has-checked:text-background has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-blue"
         >
           <input
             type="radio"
