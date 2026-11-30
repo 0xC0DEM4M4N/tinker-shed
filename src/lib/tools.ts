@@ -262,26 +262,6 @@ export const tools: Tool[] = [
     ],
   },
   {
-    slug: "auto-form-fill",
-    name: "Auto Form Fill",
-    line: "Fill any form from a saved profile. Built for testers.",
-    description:
-      "A Chrome extension that fills web forms from saved profiles in one click. Made for QA testing and repetitive data entry. Data stays in your browser.",
-    kind: "Chrome extension",
-    group: "browser",
-    icon: "form",
-    tape: "yellow",
-    status: "new",
-    source: GITHUB,
-    features: [
-      ["Profiles", "Keep a set of test data for each environment or scenario."],
-      ["Matches fields for you", "Detects inputs and fills the right ones."],
-      ["Custom mappings", "Point profile values at specific selectors."],
-      ["Stays local", "Profiles are stored in your browser only."],
-    ],
-    steps: ["Create a profile from the extension icon.", "Open any page with a form.", "Pick the profile. Every field fills.", "Check it over and submit."],
-  },
-  {
     slug: "url-journey-saver",
     name: "URL Journey Saver",
     line: "Record a click-through once, replay it whenever you need it.",
