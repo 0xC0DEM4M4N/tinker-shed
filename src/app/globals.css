@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --background: #f6f6f3;
+  --surface: #ffffff;
+  --foreground: #14161a;
+  --muted: #565c6a;
+  --border: #dedfd8;
+  --accent: #4338ca;
+  --accent-foreground: #ffffff;
+  --accent-soft: #eceefe;
+  --signal: #046c4e;
+  --signal-soft: #e3f5ee;
+  --grid: rgb(20 22 26 / 0.05);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #0c0e13;
+  --surface: #141720;
+  --foreground: #e8eaf0;
+  --muted: #9ba2b3;
+  --border: #272c39;
+  --accent: #a5b4fc;
+  --accent-foreground: #0c0e13;
+  --accent-soft: #1b1f3d;
+  --signal: #6ee7b7;
+  --signal-soft: #10291f;
+  --grid: rgb(232 234 240 / 0.045);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-soft: var(--accent-soft);
+  --color-signal: var(--signal);
+  --color-signal-soft: var(--signal-soft);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
