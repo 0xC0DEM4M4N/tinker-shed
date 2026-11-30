@@ -15,7 +15,7 @@ export function generateStaticParams() {
 }
 
 function metaDescription(summary: string) {
-  const text = `${summary} A free Claude Code skill by Hannah Redmond.`;
+  const text = `${summary} A free Claude Code skill by CodeMaman.`;
   return text.length > 160 ? `${text.slice(0, 157).trimEnd()}…` : text;
 }
 

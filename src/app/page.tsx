@@ -115,8 +115,8 @@ export default function Home() {
             >
               <span className="peg" />
               <Image
-                src="/images/hannah.webp"
-                alt="Illustration of Hannah: long brown hair, round glasses, pink top"
+                src="/images/codemaman.webp"
+                alt="Illustration of CodeMaman: long brown hair, round glasses, pink top"
                 width={360}
                 height={360}
                 priority

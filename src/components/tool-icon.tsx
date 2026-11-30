@@ -14,6 +14,8 @@ export type IconName =
   | "branches"
   | "diff"
   | "report"
+  | "twin"
+  | "formfast"
   | "ticket"
   | "pen"
   | "camera"
@@ -150,6 +152,25 @@ const icons: Record<IconName, ReactNode> = {
       <circle cx="26" cy="29" r="10" fill={B} />
       <path d="M26 29V19a10 10 0 0 1 10 10z" fill={Y} />
       <path d="M17 46h26M17 52h18" />
+    </>
+  ),
+  twin: (
+    <>
+      <rect x="4" y="12" width="26" height="40" rx="3" fill={S} />
+      <rect x="34" y="12" width="26" height="40" rx="3" fill={B} />
+      <path d="M4 20h26M34 20h26" />
+      <path d="M10 30h14M10 37h10M40 30h14M40 37h10" />
+      <path d="M40 37h10" stroke="var(--tape-yellow)" />
+      <path d="M32 6v52" strokeDasharray="3 5" />
+    </>
+  ),
+  formfast: (
+    <>
+      <rect x="6" y="6" width="38" height="52" rx="4" fill={S} />
+      <rect x="12" y="14" width="26" height="8" rx="2" fill={P} />
+      <rect x="12" y="27" width="26" height="8" rx="2" fill={P} />
+      <rect x="12" y="40" width="16" height="8" rx="2" fill={S} />
+      <path d="M50 8L38 34h10l-6 22 18-30H50l6-18z" fill={Y} />
     </>
   ),
   ticket: (

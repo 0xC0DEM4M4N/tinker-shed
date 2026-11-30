@@ -3,12 +3,10 @@ export const siteConfig = {
   shortName: "Tools for Techies",
   url: "https://toolsfortechies.dev",
   description:
-    "Free, open source tools by Hannah Redmond: VS Code extensions, Chrome extensions, Claude Code skills and small web tools for testing, PRs, Git and i18n.",
+    "Free, open source tools by CodeMaman: VS Code extensions, Chrome extensions, Claude Code skills and small web tools for testing, PRs, Git and i18n.",
   author: {
-    name: "Hannah Redmond",
-    alias: "Code Maman",
-    github: "https://github.com/hmredmond",
-    cv: "https://hmredmond.github.io/cv/",
+    name: "CodeMaman",
+    github: "https://github.com/0xC0DEM4M4N",
   },
   buyMeACoffee: {
     url: "https://buymeacoffee.com/hmr0001j",

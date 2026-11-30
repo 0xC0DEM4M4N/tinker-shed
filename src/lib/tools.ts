@@ -23,6 +23,8 @@ export type Tool = {
   externalUrl?: string;
   version?: string;
   marketplaceId?: string;
+  /** Chrome Web Store item ID. */
+  chromeStoreId?: string;
   source?: string;
   features?: [string, string][];
   steps?: string[];
@@ -37,7 +39,7 @@ export const groups: { id: GroupId; title: string; blurb: string }[] = [
   { id: "web", title: "On the command line and the web", blurb: "Standalone tools. Nothing to install in your editor." },
 ];
 
-const GITHUB = "https://github.com/hmredmond";
+const GITHUB = "https://github.com/0xC0DEM4M4N";
 
 export const tools: Tool[] = [
   {
@@ -52,7 +54,7 @@ export const tools: Tool[] = [
     tape: "pink",
     version: "1.7.0",
     marketplaceId: "CodeMaman.visual-regression-testing-with-playwright",
-    source: "https://github.com/hmredmond/visual-regression-testing-vscode-extension",
+    source: GITHUB,
     features: [
       ["Baseline from main", "Captures main, then your branch, and diffs them."],
       ["Branch switching handled", "Does the Git checkouts and warns you about uncommitted work first."],
@@ -100,7 +102,7 @@ export const tools: Tool[] = [
     tape: "blue",
     version: "2.10.0",
     marketplaceId: "CodeMaman.oauth-token-generator",
-    source: "https://github.com/hmredmond/oauth-token-generator-vscode-extension",
+    source: GITHUB,
     features: [
       ["Any provider", "Auth0, Okta, Azure AD or your own OAuth 2.0 endpoint."],
       ["One environment per stage", "Switch between dev, staging and prod."],
@@ -128,7 +130,7 @@ export const tools: Tool[] = [
     tape: "yellow",
     version: "0.16.0",
     marketplaceId: "CodeMaman.vscode-extension-claude-code-ai-tracker",
-    source: "https://github.com/hmredmond/vscode-extension-claude-code-ai-tracker",
+    source: GITHUB,
     features: [
       ["Reads local files only", "Parses `~/.claude/projects/*.jsonl`. Nothing leaves your machine."],
       ["Today, this week, all time", "In the sidebar and the status bar."],
@@ -213,6 +215,51 @@ export const tools: Tool[] = [
     icon: "leaf",
     tape: "yellow",
     externalUrl: "https://marketplace.visualstudio.com/items?itemName=CodeMaman.vscode-theme-dev-garden",
+  },
+  {
+    slug: "visual-regression-diff",
+    name: "Visual Regression Diff",
+    line: "Compare localhost, staging and production side by side.",
+    description:
+      "A Chrome extension that loads the same page on two sites side by side, marks what looks different and lists the code changes behind it. Runs locally.",
+    kind: "Chrome extension",
+    group: "browser",
+    icon: "twin",
+    tape: "blue",
+    status: "new",
+    version: "1.8.2",
+    chromeStoreId: "mbfimldkkepmcnfopbojaijakmlpbemg",
+    features: [
+      ["Two sites, one view", "Navigation, scrolling and clicks stay in sync across both."],
+      ["See the difference", "Overlay, swipe or raw diff, with a reveal slider."],
+      ["Know why", "Lists added or missing elements, classes, attributes, text and styles."],
+      ["Find it on the page", "Click a difference to highlight it in both panes."],
+      ["Breakpoints", "1440, 1024, 768 and 375 px presets, or fully responsive."],
+      ["Shareable report", "Export to HTML with screenshots and selectors."],
+      ["Stays local", "Nothing is collected or sent anywhere."],
+    ],
+  },
+  {
+    slug: "autoformfast",
+    name: "AutoFormFast",
+    line: "Save what's in a form, refill it in one click.",
+    description:
+      "A Chrome extension that saves a form's values as named test scenarios and refills them in one click or with a shortcut. Works with React, Vue and Angular.",
+    kind: "Chrome extension",
+    group: "browser",
+    icon: "formfast",
+    tape: "pink",
+    status: "new",
+    version: "1.1.0",
+    chromeStoreId: "cdjggihhnlcioojhaehgjjkeofeabmnl",
+    features: [
+      ["Scenarios", "Keep several saves per page: valid input, a bad email, an expired card."],
+      ["One click or a shortcut", "`Alt+Shift+A` applies your latest save. Undo if needed."],
+      ["Every field type", "Text, textareas, dropdowns, checkboxes and radio groups."],
+      ["Same form, any environment", "Saves match by path, so localhost and staging share them."],
+      ["Share with your team", "Export and import saves as JSON."],
+      ["Stays in your browser", "Passwords are left out unless you include them."],
+    ],
   },
   {
     slug: "auto-form-fill",

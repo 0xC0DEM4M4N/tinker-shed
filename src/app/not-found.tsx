@@ -5,7 +5,7 @@ import { Tape } from "@/components/tape";
 export const metadata: Metadata = {
   title: "Page not found",
   description:
-    "There's no page at this address. Go back to Tools for Techies to find free VS Code extensions, Chrome extensions and web tools by Hannah Redmond.",
+    "There's no page at this address. Go back to Tools for Techies to find free VS Code extensions, Chrome extensions and web tools by CodeMaman.",
   robots: { index: false },
 };
 

@@ -87,7 +87,7 @@ export default async function ToolPage({ params }: PageProps<"/[slug]">) {
   if (!tool) notFound();
 
   const more = tools.filter((t) => t.group === tool.group && t.slug !== tool.slug && toolHref(t)).slice(0, 3);
-  const facts = [tool.kind, tool.version && `version ${tool.version}`, "MIT licence"].filter(Boolean).join(", ");
+  const facts = [tool.kind, tool.version && `version ${tool.version}`, tool.source && "MIT licence"].filter(Boolean).join(", ");
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -95,11 +95,12 @@ export default async function ToolPage({ params }: PageProps<"/[slug]">) {
     name: tool.name,
     description: tool.description,
     applicationCategory: "DeveloperApplication",
+    ...(tool.chromeStoreId ? { installUrl: `https://chromewebstore.google.com/detail/${tool.chromeStoreId}` } : {}),
     operatingSystem: tool.kind.startsWith("VS Code") ? "Visual Studio Code" : tool.kind.startsWith("Chrome") ? "Google Chrome" : "Any",
     ...(tool.version ? { softwareVersion: tool.version } : {}),
     url: `${siteConfig.url}/${tool.slug}/`,
     author: { "@type": "Person", name: siteConfig.author.name, url: siteConfig.author.github },
-    license: "https://opensource.org/licenses/MIT",
+    ...(tool.source ? { license: "https://opensource.org/licenses/MIT" } : {}),
     isAccessibleForFree: true,
   };
   const breadcrumbs = {
@@ -149,12 +150,20 @@ export default async function ToolPage({ params }: PageProps<"/[slug]">) {
                 </a>
               </>
             )}
+            {tool.chromeStoreId && (
+              <a
+                href={`https://chromewebstore.google.com/detail/${tool.chromeStoreId}`}
+                className={`${btn} bg-foreground text-background hover:bg-blue hover:text-white`}
+              >
+                Add to Chrome
+              </a>
+            )}
             {tool.source && (
               <a
                 href={tool.source}
-                className={`${btn} ${tool.marketplaceId ? "text-muted underline decoration-2 underline-offset-4 hover:text-foreground" : "bg-foreground text-background hover:bg-blue hover:text-white"}`}
+                className={`${btn} ${tool.marketplaceId || tool.chromeStoreId ? "text-muted underline decoration-2 underline-offset-4 hover:text-foreground" : "bg-foreground text-background hover:bg-blue hover:text-white"}`}
               >
-                {tool.source === siteConfig.author.github ? "Hannah on GitHub" : "Source on GitHub"}
+                {tool.source === siteConfig.author.github ? "CodeMaman on GitHub" : "Source on GitHub"}
               </a>
             )}
           </div>

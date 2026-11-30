@@ -7,17 +7,12 @@ export function SiteFooter() {
     <footer className="mt-28 border-t border-border">
       <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-8">
         <p className="max-w-md text-muted">
-          Made by {siteConfig.author.name} ({siteConfig.author.alias}). Everything here is free and MIT licensed.
+          Made by {siteConfig.author.name}. Everything here is free.
         </p>
         <ul className="flex flex-wrap gap-x-6 gap-y-1">
           <li>
             <a href={siteConfig.author.github} className={link}>
               GitHub
-            </a>
-          </li>
-          <li>
-            <a href={siteConfig.author.cv} className={link}>
-              CV
             </a>
           </li>
           <li>

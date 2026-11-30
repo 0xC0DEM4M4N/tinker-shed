@@ -1,6 +1,6 @@
 # toolsfortechies.dev
 
-Landing page for Hannah Redmond's (Code Maman) free, open source developer tools: VS Code extensions, themes, Chrome extensions and web tools.
+Landing page for CodeMaman's free, open source developer tools: VS Code extensions, themes, Chrome extensions, Claude Code skills and web tools.
 
 Next.js (App Router, TypeScript) + Tailwind CSS v4, built as a static export.
 

@@ -26,7 +26,7 @@ const jetbrains = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name}: free tools by Hannah Redmond`,
+    default: `${siteConfig.name}: free tools by CodeMaman`,
     template: `%s · ${siteConfig.name}`,
   },
   description: siteConfig.description,
@@ -38,14 +38,14 @@ export const metadata: Metadata = {
     type: "website",
     url: "/",
     siteName: siteConfig.name,
-    title: `${siteConfig.name}: free tools by Hannah Redmond`,
+    title: `${siteConfig.name}: free tools by CodeMaman`,
     description: siteConfig.description,
     locale: "en_GB",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Tools for Techies: free tools by Hannah Redmond" }],
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Tools for Techies: free tools by CodeMaman" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name}: free tools by Hannah Redmond`,
+    title: `${siteConfig.name}: free tools by CodeMaman`,
     description: siteConfig.description,
     images: ["/og.png"],
   },
@@ -75,9 +75,8 @@ const siteJsonLd = {
       "@type": "Person",
       "@id": `${siteConfig.url}/#person`,
       name: siteConfig.author.name,
-      alternateName: siteConfig.author.alias,
       url: siteConfig.url,
-      sameAs: [siteConfig.author.github, siteConfig.author.cv],
+      sameAs: [siteConfig.author.github],
     },
   ],
 };
