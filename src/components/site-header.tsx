@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { groups } from "@/lib/tools";
-import { Tape } from "./tape";
+import { LogoMark } from "./logo";
 import { ThemeToggle } from "./theme-toggle";
 
 const navLabel = { editor: "Editor", browser: "Browser", web: "Web & CLI" } as const;
@@ -9,10 +9,9 @@ export function SiteHeader() {
   return (
     <header className="border-b border-border">
       <div className="mx-auto flex min-h-16 max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-5 py-3 sm:px-8">
-        <Link href="/" className="rounded-sm text-[15px]" aria-label="Tools for Techies home">
-          <Tape colour="yellow" tilt={-2}>
-            Tools for techies
-          </Tape>
+        <Link href="/" className="flex items-center gap-2.5 rounded-md" aria-label="Tools for Techies home">
+          <LogoMark className="size-9" />
+          <span className="text-xl font-bold tracking-[-0.01em] [font-stretch:80%]">tools for techies</span>
         </Link>
         <nav aria-label="Tool categories" className="order-last w-full sm:order-none sm:ml-auto sm:w-auto">
           <ul className="flex flex-wrap gap-1 text-[15px]">
