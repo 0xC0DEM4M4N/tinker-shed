@@ -165,7 +165,7 @@ export default async function SkillPage({ params }: PageProps<"/skills/[slug]">)
               {s.body}
             </pre>
             <a
-              href={`/skills/${s.name}/SKILL.md`}
+              href={`/skill-files/${s.name}/SKILL.md`}
               className="mt-4 inline-flex min-h-10 items-center underline decoration-2 underline-offset-4"
             >
               Open the raw file

@@ -17,14 +17,14 @@ Everything lives in `src/lib/tools.ts`. Each tool gets a home-page row and, unle
 
 ## Claude Code skills
 
-Skills live in `skills/<name>/` (moved over from Shipyard): `SKILL.md` plus an optional `card.json` for the title, summary, "Try it" prompts, needs and safety notes. `npm run build` (and `npm run dev`) first runs `scripts/build-skills.mjs`, which:
+Skills live in `skills/<name>/` (moved over from Shipyard): `SKILL.md` plus an optional `card.json` for the title, summary, "Try it" prompts, needs and safety notes. `src/lib/skills.ts` reads that folder during `next build`, and these routes turn it into static files:
 
-- copies each skill to `/skills/<name>/` for the installer
-- builds `/zips/<name>.zip` and `/zips/all-skills.zip`
-- writes `/install.sh` (`curl -fsSL https://toolsfortechies.dev/install.sh | bash`)
-- writes `src/generated/skills.json`, which the home page and `/skills/<slug>/` pages read
+- `/install.sh`: the installer (`curl -fsSL https://toolsfortechies.dev/install.sh | bash`)
+- `/zips/<name>.zip` and `/zips/all-skills.zip`
+- `/skill-files/<name>/<file>`: raw files the installer downloads
+- `/skills/<slug>/`: a page per skill
 
-Those outputs are git-ignored. To add a skill, drop a folder into `skills/` and push. Set `SKILLS_BASE_URL` if the site is served from another address.
+To add a skill, drop a folder into `skills/` and push. Nothing else to run.
 
 ## Deploy (Cloudflare Pages)
 
