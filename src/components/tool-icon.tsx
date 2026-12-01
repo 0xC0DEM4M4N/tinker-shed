@@ -15,6 +15,10 @@ export type IconName =
   | "diff"
   | "report"
   | "twin"
+  | "branchlist"
+  | "shift"
+  | "coauthor"
+  | "bell"
   | "formfast"
   | "ticket"
   | "pen"
@@ -152,6 +156,44 @@ const icons: Record<IconName, ReactNode> = {
       <circle cx="26" cy="29" r="10" fill={B} />
       <path d="M26 29V19a10 10 0 0 1 10 10z" fill={Y} />
       <path d="M17 46h26M17 52h18" />
+    </>
+  ),
+  branchlist: (
+    <>
+      <rect x="6" y="8" width="52" height="48" rx="4" fill={S} />
+      {[19, 32, 45].map((y, i) => (
+        <g key={y}>
+          <circle cx="15" cy={y} r="3.5" fill={i === 1 ? P : B} />
+          <path d={`M24 ${y}h16`} />
+          <circle cx="49" cy={y} r="3.5" fill={i === 1 ? P : Y} />
+        </g>
+      ))}
+    </>
+  ),
+  shift: (
+    <>
+      <path d="M4 16h11l4 4h13v20H4z" fill={P} />
+      <path d="M32 26h11l4 4h13v20H32z" fill={S} />
+      <path d="M14 48c0 6 6 9 14 9M40 14c0-5-6-8-12-8" />
+      <path d="M24 53l4 4-4 4M32 3l-4 3 4 4" />
+    </>
+  ),
+  coauthor: (
+    <>
+      <circle cx="20" cy="18" r="8" fill={S} />
+      <path d="M6 46c0-9 6-15 14-15s14 6 14 15z" fill={B} />
+      <rect x="34" y="12" width="24" height="20" rx="5" fill={Y} />
+      <circle cx="42" cy="22" r="2" fill="currentColor" strokeWidth="1" />
+      <circle cx="50" cy="22" r="2" fill="currentColor" strokeWidth="1" />
+      <path d="M46 12V6M30 56h28M30 56l6-6" />
+    </>
+  ),
+  bell: (
+    <>
+      <path d="M14 44c4-4 4-8 4-16a14 14 0 0 1 28 0c0 8 0 12 4 16z" fill={Y} />
+      <path d="M26 50a6 6 0 0 0 12 0" />
+      <circle cx="48" cy="16" r="9" fill={P} />
+      <path d="M44 16l3 3 5-6" stroke="var(--sheet)" />
     </>
   ),
   twin: (

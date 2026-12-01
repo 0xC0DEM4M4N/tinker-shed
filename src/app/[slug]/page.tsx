@@ -173,7 +173,13 @@ export default async function ToolPage({ params }: PageProps<"/[slug]">) {
       {tool.swatches && <UnicornPreview tool={tool} />}
 
       {tool.shots && (
-        <div className={`mt-16 grid items-start gap-8 ${tool.shots.length > 1 ? "md:grid-cols-[2fr_1fr]" : "max-w-md"}`}>
+        <div className={`mt-16 grid items-start gap-8 ${
+            tool.shots.length > 1
+              ? "md:grid-cols-[2fr_1fr]"
+              : tool.shots[0].width > tool.shots[0].height
+                ? "max-w-4xl"
+                : "max-w-md"
+          }`}>
           {tool.shots.map((s) => (
             <figure key={s.src}>
               <Image
